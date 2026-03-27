@@ -105,10 +105,10 @@
       "position": [940, 300],
       "parameters": {
         "fromEmail": "kepa@techsavvyhawaii.com",
-        "toEmail": "={{ $json.email }}",
-        "subject": "={{ $json.lead_source === 'calculator' || $json.lead_source === 'apply' ? 'We got your info, ' + $json.first_name + ' — here\\'s what happens next' : 'Your guide is on the way, ' + $json.first_name }}",
+        "toEmail": "={{ $('Score & Validate Lead').item.json.email }}",
+        "subject": "={{ $('Score & Validate Lead').item.json.lead_source === 'calculator' || $('Score & Validate Lead').item.json.lead_source === 'apply' ? 'We got your info, ' + $('Score & Validate Lead').item.json.first_name + ' — here\\'s what happens next' : 'Your guide is on the way, ' + $('Score & Validate Lead').item.json.first_name }}",
         "emailType": "html",
-        "message": "=<!DOCTYPE html>\n<html>\n<body style=\"font-family: -apple-system, sans-serif; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;\">\n\n<h2 style=\"color: #1a1a2e;\">Hey {{ $json.first_name }},</h2>\n\n{{ $json.lead_source === 'calculator' || $json.lead_source === 'apply'\n  ? '<p>We received your submission for <strong>' + ($json.business_name || 'your business') + '</strong>.</p><p>Based on what you shared, here\\'s what you should know:</p><ul><li>Monthly volume: <strong>' + ($json.monthly_volume || 'not specified') + '</strong></li><li>Current processor: <strong>' + ($json.processor_name || 'not specified') + '</strong></li></ul><p>Most businesses in your situation are overpaying by <strong>1.5–2.0%</strong> on every transaction. We\\'ll come back to you with a real number — not a range.</p><p><strong>Next step:</strong> Expect a follow-up from us within 24 hours. If you have a statement handy, reply to this email and attach it — that gets you to the front of the line.</p>'\n  : '<p>Thanks for downloading <strong>' + ($json.lead_magnet || 'our guide') + '</strong>. It has everything you need to understand your current processing situation.</p><p><strong>Pro tip:</strong> After reading it, pull out your most recent statement and look for your <em>effective rate</em> (total fees ÷ total volume). Most businesses are at 2.5–3.5%. Anything over 2% is worth reviewing.</p><p>Want us to do the review for you? <a href=\"https://techsavvyhawaii.com/apply.html\" style=\"color: #2a5298;\">Apply for a free analysis →</a></p>'\n}}\n\n<hr style=\"border: none; border-top: 1px solid #eee; margin: 30px 0;\">\n<p style=\"font-size: 13px; color: #888;\">TechSavvy Hawaii | <a href=\"mailto:kepa@techsavvyhawaii.com\" style=\"color: #667eea;\">kepa@techsavvyhawaii.com</a> | (888)353-5532</p>\n</body>\n</html>",
+        "message": "=<!DOCTYPE html>\n<html>\n<body style=\"font-family: -apple-system, sans-serif; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;\">\n\n<h2 style=\"color: #1a1a2e;\">Hey {{ $('Score & Validate Lead').item.json.first_name }},</h2>\n\n{{ $('Score & Validate Lead').item.json.lead_source === 'calculator' || $('Score & Validate Lead').item.json.lead_source === 'apply'\n  ? '<p>We received your submission for <strong>' + ($('Score & Validate Lead').item.json.business_name || 'your business') + '</strong>.</p><p>Based on what you shared, here\\'s what you should know:</p><ul><li>Monthly volume: <strong>' + ($('Score & Validate Lead').item.json.monthly_volume || 'not specified') + '</strong></li><li>Current processor: <strong>' + ($('Score & Validate Lead').item.json.processor_name || 'not specified') + '</strong></li></ul><p>Most businesses in your situation are overpaying by <strong>1.5–2.0%</strong> on every transaction. We\\'ll come back to you with a real number — not a range.</p><p><strong>Next step:</strong> Expect a follow-up from us within 24 hours. If you have a statement handy, reply to this email and attach it — that gets you to the front of the line.</p>'\n  : '<p>Thanks for downloading <strong>' + ($('Score & Validate Lead').item.json.lead_magnet || 'our guide') + '</strong>. It has everything you need to understand your current processing situation.</p><p><strong>Pro tip:</strong> After reading it, pull out your most recent statement and look for your <em>effective rate</em> (total fees ÷ total volume). Most businesses are at 2.5–3.5%. Anything over 2% is worth reviewing.</p><p>Want us to do the review for you? <a href=\"https://techsavvyhawaii.com/apply.html\" style=\"color: #2a5298;\">Apply for a free analysis →</a></p>'\n}}\n\n<hr style=\"border: none; border-top: 1px solid #eee; margin: 30px 0;\">\n<p style=\"font-size: 13px; color: #888;\">TechSavvy Hawaii | <a href=\"mailto:kepa@techsavvyhawaii.com\" style=\"color: #667eea;\">kepa@techsavvyhawaii.com</a> | (888)353-5532</p>\n</body>\n</html>",
         "options": {}
       },
       "credentials": {
@@ -130,7 +130,7 @@
           "conditions": [
             {
               "id": "cond-tier",
-              "leftValue": "={{ $json.lead_tier }}",
+              "leftValue": "={{ $('Score & Validate Lead').item.json.lead_tier }}",
               "rightValue": "High",
               "operator": { "type": "string", "operation": "equals" }
             }
@@ -154,9 +154,9 @@
         "contentType": "form-urlencoded",
         "bodyParameters": {
           "parameters": [
-            { "name": "To",   "value": "={{ $json.phone }}" },
+            { "name": "To",   "value": "={{ $('Score & Validate Lead').item.json.phone }}" },
             { "name": "From", "value": "YOUR-TWILIO-NUMBER" },
-            { "name": "Body", "value": "=Hey {{ $json.first_name }}, thanks for reaching out to TechSavvy Hawaii. Based on what you shared, you may be able to reduce your processing costs. I'll follow up shortly — or feel free to call/text me back at (808)767-5460. - Kepa" }
+            { "name": "Body", "value": "=Hey {{ $('Score & Validate Lead').item.json.first_name }}, thanks for reaching out to TechSavvy Hawaii. Based on what you shared, you may be able to reduce your processing costs. I'll follow up shortly — or feel free to call/text me back at (808)767-5460. - Kepa" }
           ]
         },
         "options": {}
@@ -181,12 +181,12 @@
         "contentType": "json",
         "bodyParameters": {
           "parameters": [
-            { "name": "name",     "value": "={{ $json.name }}" },
-            { "name": "business", "value": "={{ $json.business_name || '' }}" },
-            { "name": "phone",    "value": "={{ $json.phone || '' }}" },
-            { "name": "email",    "value": "={{ $json.email }}" },
+            { "name": "name",     "value": "={{ $('Score & Validate Lead').item.json.name }}" },
+            { "name": "business", "value": "={{ $('Score & Validate Lead').item.json.business_name || '' }}" },
+            { "name": "phone",    "value": "={{ $('Score & Validate Lead').item.json.phone || '' }}" },
+            { "name": "email",    "value": "={{ $('Score & Validate Lead').item.json.email }}" },
             { "name": "package",  "value": "terminal" },
-            { "name": "notes",    "value": "={{ 'Source: ' + ($json.lead_source || 'unknown') + ' | Volume: ' + ($json.monthly_volume || 'N/A') + ' | Processor: ' + ($json.processor_name || 'N/A') + ' | Score: ' + $json.lead_score + ' (' + $json.lead_tier + ')' + ($json.lead_magnet ? ' | Guide: ' + $json.lead_magnet : '') }}" }
+            { "name": "notes",    "value": "={{ 'Source: ' + ($('Score & Validate Lead').item.json.lead_source || 'unknown') + ' | Volume: ' + ($('Score & Validate Lead').item.json.monthly_volume || 'N/A') + ' | Processor: ' + ($('Score & Validate Lead').item.json.processor_name || 'N/A') + ' | Score: ' + $('Score & Validate Lead').item.json.lead_score + ' (' + $('Score & Validate Lead').item.json.lead_tier + ')' + ($('Score & Validate Lead').item.json.lead_magnet ? ' | Guide: ' + $('Score & Validate Lead').item.json.lead_magnet : '') }}" }
           ]
         },
         "options": {
@@ -203,9 +203,9 @@
       "parameters": {
         "fromEmail": "kepa@techsavvyhawaii.com",
         "toEmail": "kepa@techsavvyhawaii.com",
-        "subject": "=🔥 HIGH VALUE LEAD — {{ $json.name }} ({{ $json.business_name }}) Score: {{ $json.lead_score }}",
+        "subject": "=🔥 HIGH VALUE LEAD — {{ $('Score & Validate Lead').item.json.name }} ({{ $('Score & Validate Lead').item.json.business_name }}) Score: {{ $('Score & Validate Lead').item.json.lead_score }}",
         "emailType": "html",
-        "message": "=<h2>New High-Value Lead</h2><table style=\"border-collapse:collapse;width:100%\"><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Name</strong></td><td style=\"padding:8px;border:1px solid #ddd;\">{{ $json.name }}</td></tr><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Business</strong></td><td style=\"padding:8px;border:1px solid #ddd;\">{{ $json.business_name }}</td></tr><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Email</strong></td><td style=\"padding:8px;border:1px solid #ddd;\"><a href=\"mailto:{{ $json.email }}\">{{ $json.email }}</a></td></tr><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Phone</strong></td><td style=\"padding:8px;border:1px solid #ddd;\">{{ $json.phone }}</td></tr><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Volume</strong></td><td style=\"padding:8px;border:1px solid #ddd;\">{{ $json.monthly_volume }}</td></tr><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Processor</strong></td><td style=\"padding:8px;border:1px solid #ddd;\">{{ $json.processor_name }}</td></tr><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Wants Terminal</strong></td><td style=\"padding:8px;border:1px solid #ddd;\">{{ $json.wants_terminal }}</td></tr><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Wants Review</strong></td><td style=\"padding:8px;border:1px solid #ddd;\">{{ $json.wants_statement_review }}</td></tr><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Score</strong></td><td style=\"padding:8px;border:1px solid #ddd;\"><strong style=\"color:#e53e3e;\">{{ $json.lead_score }} — {{ $json.lead_tier }}</strong></td></tr><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Source</strong></td><td style=\"padding:8px;border:1px solid #ddd;\">{{ $json.lead_source }}</td></tr></table>",
+        "message": "=<h2>New High-Value Lead</h2><table style=\"border-collapse:collapse;width:100%\"><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Name</strong></td><td style=\"padding:8px;border:1px solid #ddd;\">{{ $('Score & Validate Lead').item.json.name }}</td></tr><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Business</strong></td><td style=\"padding:8px;border:1px solid #ddd;\">{{ $('Score & Validate Lead').item.json.business_name }}</td></tr><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Email</strong></td><td style=\"padding:8px;border:1px solid #ddd;\"><a href=\"mailto:{{ $('Score & Validate Lead').item.json.email }}\">{{ $('Score & Validate Lead').item.json.email }}</a></td></tr><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Phone</strong></td><td style=\"padding:8px;border:1px solid #ddd;\">{{ $('Score & Validate Lead').item.json.phone }}</td></tr><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Volume</strong></td><td style=\"padding:8px;border:1px solid #ddd;\">{{ $('Score & Validate Lead').item.json.monthly_volume }}</td></tr><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Processor</strong></td><td style=\"padding:8px;border:1px solid #ddd;\">{{ $('Score & Validate Lead').item.json.processor_name }}</td></tr><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Wants Terminal</strong></td><td style=\"padding:8px;border:1px solid #ddd;\">{{ $('Score & Validate Lead').item.json.wants_terminal }}</td></tr><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Wants Review</strong></td><td style=\"padding:8px;border:1px solid #ddd;\">{{ $('Score & Validate Lead').item.json.wants_statement_review }}</td></tr><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Score</strong></td><td style=\"padding:8px;border:1px solid #ddd;\"><strong style=\"color:#e53e3e;\">{{ $('Score & Validate Lead').item.json.lead_score }} — {{ $('Score & Validate Lead').item.json.lead_tier }}</strong></td></tr><tr><td style=\"padding:8px;border:1px solid #ddd;\"><strong>Source</strong></td><td style=\"padding:8px;border:1px solid #ddd;\">{{ $('Score & Validate Lead').item.json.lead_source }}</td></tr></table>",
         "options": {}
       },
       "credentials": {
