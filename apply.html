@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Better Rates | TechSavvy Hawaii</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #134e5e 0%, #71b280 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+            overflow: hidden;
+        }
+        .header {
+            background: #0f172a;
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .header .eyebrow {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #34d399;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .header h1 { font-size: 26px; margin-bottom: 12px; line-height: 1.3; }
+        .header p { font-size: 15px; opacity: 0.8; }
+        .trust-bar {
+            background: #f0fdf4;
+            border-bottom: 1px solid #bbf7d0;
+            padding: 14px 30px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #166534;
+        }
+        .content { padding: 30px 30px 40px; }
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #64748b;
+            margin: 24px 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .section-label:first-child { margin-top: 0; }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .form-group { margin-bottom: 18px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #374151;
+        }
+        .form-group label .required { color: #ef4444; margin-left: 2px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #0f172a;
+            background: #fff;
+            transition: border-color 0.2s;
+            font-family: inherit;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #134e5e;
+        }
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .checkbox-item:hover { border-color: #134e5e; background: #f0fdf4; }
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: #134e5e;
+            flex-shrink: 0;
+        }
+        .checkbox-item .check-label { font-size: 14px; }
+        .checkbox-item .check-label strong { display: block; color: #0f172a; margin-bottom: 2px; }
+        .checkbox-item .check-label span { color: #64748b; font-size: 13px; }
+
+        .upload-zone {
+            border: 2px dashed #94a3b8;
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+            margin-bottom: 18px;
+        }
+        .upload-zone:hover { border-color: #134e5e; background: #f0fdf4; }
+        .upload-zone input[type="file"] { display: none; }
+        .upload-icon { font-size: 32px; margin-bottom: 8px; }
+        .upload-zone .upload-title { font-weight: 700; font-size: 15px; color: #0f172a; margin-bottom: 4px; }
+        .upload-zone .upload-sub { font-size: 13px; color: #64748b; }
+        .upload-zone .upload-bonus {
+            display: inline-block;
+            margin-top: 8px;
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        .upload-filename {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #134e5e;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #134e5e 0%, #71b280 100%);
+            color: white;
+            border: none;
+            padding: 17px;
+            font-size: 17px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+        }
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(19,78,94,0.4);
+        }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .privacy {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+        .error-msg {
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #dc2626;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .footer {
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            padding: 18px 30px;
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+        }
+        @media (max-width: 520px) {
+            .form-row { grid-template-columns: 1fr; }
+            .trust-bar { gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="eyebrow">TechSavvy Hawaii</div>
+            <h1>Apply for Better Processing Rates</h1>
+            <p>Takes 2 minutes. We'll come back with a real number — no fluff, no runaround.</p>
+        </div>
+
+        <div class="trust-bar">
+            <div class="trust-item">✓ No obligation</div>
+            <div class="trust-item">✓ Honest analysis only</div>
+            <div class="trust-item">✓ Local Hawaii team</div>
+        </div>
+
+        <div class="content">
+            <div id="error_msg" class="error-msg"></div>
+
+            <form id="apply_form" novalidate>
+                <div class="section-label">About You</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" required placeholder="Jane Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="business_name">Business Name <span class="required">*</span></label>
+                        <input type="text" id="business_name" name="business_name" required placeholder="Aloha Grill">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="you@business.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required placeholder="808-555-1234">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="business_type">Business Type</label>
+                        <select id="business_type" name="business_type">
+                            <option value="">Select industry...</option>
+                            <option value="restaurant">Restaurant / Food Service</option>
+                            <option value="retail">Retail</option>
+                            <option value="salon">Salon / Spa</option>
+                            <option value="auto">Auto Repair / Service</option>
+                            <option value="medical">Medical / Healthcare</option>
+                            <option value="professional">Professional Services</option>
+                            <option value="ecommerce">E-Commerce</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="business_location">Location / Island</label>
+                        <select id="business_location" name="business_location">
+                            <option value="">Select island...</option>
+                            <option value="oahu">Oahu</option>
+                            <option value="maui">Maui</option>
+                            <option value="big_island">Big Island</option>
+                            <option value="kauai">Kauai</option>
+                            <option value="molokai">Molokai</option>
+                            <option value="lanai">Lanai</option>
+                            <option value="mainland">Mainland</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="section-label">Current Processing</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="monthly_volume">Monthly Card Volume <span class="required">*</span></label>
+                        <select id="monthly_volume" name="monthly_volume" required>
+                            <option value="">Select range...</option>
+                            <option value="under_10k">Under $10,000</option>
+                            <option value="10k_30k">$10,000 – $30,000</option>
+                            <option value="30k_75k">$30,000 – $75,000</option>
+                            <option value="75k_plus">$75,000+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="current_processor">Current Processor</label>
+                        <select id="current_processor" name="current_processor">
+                            <option value="">Select processor...</option>
+                            <option value="square">Square</option>
+                            <option value="stripe">Stripe</option>
+                            <option value="paypal">PayPal / Zettle</option>
+                            <option value="toast">Toast</option>
+                            <option value="clover">Clover</option>
+                            <option value="heartland">Heartland</option>
+                            <option value="first_data">First Data / Fiserv</option>
+                            <option value="chase">Chase Paymentech</option>
+                            <option value="worldpay">Worldpay</option>
+                            <option value="other">Other / Not Sure</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="contract_status">Contract Status</label>
+                    <select id="contract_status" name="contract_status">
+                        <option value="">Select status...</option>
+                        <option value="month_to_month">Month-to-month (can switch anytime)</option>
+                        <option value="contract_expiring">Contract expiring within 6 months</option>
+                        <option value="locked_in">Locked into contract</option>
+                        <option value="not_sure">Not sure</option>
+                    </select>
+                </div>
+
+                <div class="section-label">What You're Looking For</div>
+                <div class="checkbox-group">
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="wants_terminal" value="yes">
+                        <div class="check-label">
+                            <strong>New Terminal or Equipment</strong>
+                            <span>POS system, card reader, countertop terminal, or wireless device</span>
+                        </div>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="wants_cash_discount" value="yes">
+                        <div class="check-label">
+                            <strong>Cash Discount Program</strong>
+                            <span>Eliminate processing fees entirely by passing the fee to card-paying customers</span>
+                        </div>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="wants_statement_review" value="yes">
+                        <div class="check-label">
+                            <strong>Free Statement Audit</strong>
+                            <span>I want a professional to review my current statement line-by-line</span>
+                        </div>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="wants_rate_reduction" value="yes">
+                        <div class="check-label">
+                            <strong>Rate Reduction Only</strong>
+                            <span>Keep my current setup but lower my effective rate</span>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="section-label">Upload Statement (Optional — Gets You Priority Review)</div>
+                <div class="upload-zone" id="upload_zone" onclick="document.getElementById('statement_file').click()">
+                    <input type="file" id="statement_file" name="statement_file" accept=".pdf,.jpg,.jpeg,.png">
+                    <div class="upload-icon">📄</div>
+                    <div class="upload-title">Upload Your Processing Statement</div>
+                    <div class="upload-sub">PDF, JPG, or PNG — up to 10MB</div>
+                    <div class="upload-bonus">+25 Priority Points</div>
+                    <div class="upload-filename" id="upload_filename"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Anything else we should know?</label>
+                    <textarea id="notes" name="notes" placeholder="Special situation, specific goals, questions..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="referral_source">How did you hear about us?</label>
+                    <select id="referral_source" name="referral_source">
+                        <option value="">Select one...</option>
+                        <option value="google">Google Search</option>
+                        <option value="social_media">Social Media</option>
+                        <option value="referral">Friend / Colleague Referral</option>
+                        <option value="flyer">Flyer / Leave-Behind</option>
+                        <option value="walk_in">Walk-in / In Person</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <input type="hidden" name="lead_source" value="apply">
+                <button type="submit" class="submit-btn" id="submit_btn">
+                    Submit My Application →
+                </button>
+            </form>
+            <p class="privacy">🔒 Your information is private and secure. We never sell your data.</p>
+        </div>
+
+        <div class="footer">
+            <p>TechSavvy Hawaii &nbsp;|&nbsp; <a href="mailto:kepa@techsavvyhawaii.com" style="color:#134e5e;">kepa@techsavvyhawaii.com</a> &nbsp;|&nbsp; <a href="tel:(888)353-5532" style="color:#134e5e;">(888)353-5532</a></p>
+        </div>
+    </div>
+
+    <script>
+        // ── Config ──────────────────────────────────────────────
+        const WEBHOOK_URL = 'https://n8n.realconnect.online/webhook/techsavvy-intake';
+        const THANK_YOU_URL = 'landing-pages/thank-you.html';
+        // ────────────────────────────────────────────────────────
+
+        // File upload display
+        document.getElementById('statement_file').addEventListener('change', function () {
+            const fn = document.getElementById('upload_filename');
+            fn.textContent = this.files[0] ? '✓ ' + this.files[0].name : '';
+        });
+
+        // Form submission
+        document.getElementById('apply_form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const errorEl = document.getElementById('error_msg');
+            const btn = document.getElementById('submit_btn');
+            errorEl.style.display = 'none';
+
+            const formData = new FormData(this);
+            const payload = {};
+            formData.forEach((val, key) => {
+                if (key !== 'statement_file') payload[key] = val;
+            });
+
+            // Checkboxes
+            ['wants_terminal', 'wants_cash_discount', 'wants_statement_review', 'wants_rate_reduction'].forEach(name => {
+                payload[name] = this.querySelector('[name="' + name + '"]').checked ? 'yes' : 'no';
+            });
+
+            const fileInput = document.getElementById('statement_file');
+            payload.has_statement_upload = fileInput.files.length > 0 ? 'yes' : 'no';
+            payload.submitted_at = new Date().toISOString();
+            payload.page_url = window.location.href;
+
+            btn.disabled = true;
+            btn.textContent = 'Submitting...';
+
+            try {
+                // If there's a file, we use FormData for multipart; otherwise JSON
+                let res;
+                if (fileInput.files.length > 0) {
+                    const fd = new FormData();
+                    Object.entries(payload).forEach(([k, v]) => fd.append(k, v));
+                    fd.append('statement_file', fileInput.files[0]);
+                    res = await fetch(WEBHOOK_URL, { method: 'POST', body: fd });
+                } else {
+                    res = await fetch(WEBHOOK_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                }
+
+                if (!res.ok) throw new Error('Server error: ' + res.status);
+
+                window.location.href = THANK_YOU_URL + '?source=apply&name=' + encodeURIComponent(payload.name || '');
+            } catch (err) {
+                errorEl.textContent = 'Something went wrong. Please try again or call us directly.';
+                errorEl.style.display = 'block';
+                btn.disabled = false;
+                btn.textContent = 'Submit My Application →';
+            }
+        });
+    </script>
+</body>
+</html>

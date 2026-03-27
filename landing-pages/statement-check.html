@@ -101,9 +101,20 @@
             cursor: pointer;
             transition: transform 0.2s, box-shadow 0.2s;
         }
-        .submit-btn:hover {
+        .submit-btn:hover:not(:disabled) {
             transform: translateY(-2px);
             box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .error-msg {
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #dc2626;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 16px;
+            display: none;
         }
         .privacy {
             text-align: center;
@@ -146,7 +157,8 @@
                 </div>
             </div>
             
-            <form action="YOUR_FORM_ENDPOINT" method="POST">
+            <div id="error_msg" class="error-msg"></div>
+            <form id="guide_form" novalidate>
                 <div class="form-group">
                     <label for="name">Your Name</label>
                     <input type="text" id="name" name="name" required placeholder="John Smith">
@@ -156,12 +168,16 @@
                     <input type="email" id="email" name="email" required placeholder="john@business.com">
                 </div>
                 <div class="form-group">
+                    <label for="phone">Phone (optional)</label>
+                    <input type="tel" id="phone" name="phone" placeholder="808-555-1234">
+                </div>
+                <div class="form-group">
                     <label for="business">Business Name</label>
-                    <input type="text" id="business" name="business" placeholder="Smith's Restaurant">
+                    <input type="text" id="business" name="business_name" placeholder="Smith's Restaurant">
                 </div>
                 <div class="form-group">
                     <label for="vertical">Business Type</label>
-                    <select id="vertical" name="vertical">
+                    <select id="vertical" name="business_type">
                         <option value="">Select your industry...</option>
                         <option value="restaurant">Restaurant / Food Service</option>
                         <option value="retail">Retail</option>
@@ -173,16 +189,52 @@
                         <option value="other">Other</option>
                     </select>
                 </div>
+                <input type="hidden" name="lead_source" value="guide-statement-check">
                 <input type="hidden" name="lead_magnet" value="top-10-statement-check">
-                <input type="hidden" name="source" value="">
-                <button type="submit" class="submit-btn">Get the Free Guide →</button>
+                <button type="submit" class="submit-btn" id="submit_btn">Get the Free Guide →</button>
             </form>
             
             <p class="privacy">🔒 Your info is safe. No spam, ever. Unsubscribe anytime.</p>
         </div>
         <div class="footer">
-            <p>Questions? Contact us: <strong>[YOUR EMAIL]</strong> | <strong>[YOUR PHONE]</strong></p>
+            <p>Questions? Contact us: <strong>kepa@techsavvyhawaii.com</strong> | <strong>(888)353-5532</strong></p>
         </div>
     </div>
+
+    <script>
+        const WEBHOOK_URL = 'https://n8n.realconnect.online/webhook/techsavvy-intake';
+        const THANK_YOU_URL = 'thank-you.html';
+
+        document.getElementById('guide_form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const errorEl = document.getElementById('error_msg');
+            const btn = document.getElementById('submit_btn');
+            errorEl.style.display = 'none';
+
+            const formData = new FormData(this);
+            const payload = {};
+            formData.forEach((val, key) => { payload[key] = val; });
+            payload.submitted_at = new Date().toISOString();
+            payload.page_url = window.location.href;
+
+            btn.disabled = true;
+            btn.textContent = 'Sending...';
+
+            try {
+                const res = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error('error');
+                window.location.href = THANK_YOU_URL + '?source=guide&type=statement-check&name=' + encodeURIComponent(payload.name || '');
+            } catch (err) {
+                errorEl.textContent = 'Something went wrong. Please try again or call us directly.';
+                errorEl.style.display = 'block';
+                btn.disabled = false;
+                btn.textContent = 'Get the Free Guide →';
+            }
+        });
+    </script>
 </body>
 </html>

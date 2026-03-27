@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Processing Fee Calculator | TechSavvy Hawaii</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+            overflow: hidden;
+        }
+        .header {
+            background: #0f172a;
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .header .eyebrow {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #f59e0b;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .header h1 {
+            font-size: 26px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        .header p { font-size: 15px; opacity: 0.8; }
+
+        /* ── Calculator Widget ── */
+        .calc-section {
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 30px 30px 24px;
+        }
+        .calc-section h2 {
+            font-size: 17px;
+            color: #0f172a;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+        .volume-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .volume-row label {
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            color: #334155;
+        }
+        .volume-input-wrap {
+            position: relative;
+            flex: 1;
+        }
+        .volume-input-wrap span {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        .volume-input-wrap input {
+            width: 100%;
+            padding: 13px 14px 13px 28px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #0f172a;
+            transition: border-color 0.2s;
+        }
+        .volume-input-wrap input:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+        .savings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .savings-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+        .savings-card.highlight {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-color: transparent;
+            color: white;
+            grid-column: 1 / -1;
+        }
+        .savings-card .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 6px;
+        }
+        .savings-card.highlight .label { color: rgba(255,255,255,0.7); }
+        .savings-card .amount {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .savings-card.highlight .amount {
+            font-size: 30px;
+            color: #f59e0b;
+        }
+        .savings-card .sub {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 3px;
+        }
+        .savings-card.highlight .sub { color: rgba(255,255,255,0.6); }
+        .calc-disclaimer {
+            font-size: 11px;
+            color: #94a3b8;
+            text-align: center;
+            margin-top: 14px;
+        }
+
+        /* ── Form Section ── */
+        .content { padding: 30px 30px 40px; }
+        .section-label {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .form-group { margin-bottom: 18px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #374151;
+        }
+        .form-group label .required { color: #ef4444; margin-left: 2px; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #0f172a;
+            background: #fff;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .checkbox-item:hover { border-color: #2a5298; background: #f0f4ff; }
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 1px;
+            cursor: pointer;
+            accent-color: #2a5298;
+            flex-shrink: 0;
+        }
+        .checkbox-item .check-label { font-size: 14px; }
+        .checkbox-item .check-label strong { display: block; color: #0f172a; margin-bottom: 2px; }
+        .checkbox-item .check-label span { color: #64748b; font-size: 13px; }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            border: none;
+            padding: 17px;
+            font-size: 17px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+            letter-spacing: 0.3px;
+        }
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(30,60,114,0.4);
+        }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .privacy {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+        .error-msg {
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #dc2626;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .footer {
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            padding: 18px 30px;
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+        }
+        @media (max-width: 520px) {
+            .form-row { grid-template-columns: 1fr; }
+            .volume-row { flex-direction: column; align-items: stretch; }
+            .volume-row label { white-space: normal; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="eyebrow">TechSavvy Hawaii</div>
+            <h1>How Much Are You Actually Paying in Processing Fees?</h1>
+            <p>Get your real number in 30 seconds — then we'll show you how to fix it.</p>
+        </div>
+
+        <div class="calc-section">
+            <h2>Step 1 — Enter Your Monthly Card Volume</h2>
+            <div class="volume-row">
+                <label for="calc_volume">Monthly Volume:</label>
+                <div class="volume-input-wrap">
+                    <span>$</span>
+                    <input type="number" id="calc_volume" placeholder="50000" min="0" step="1000">
+                </div>
+            </div>
+            <div class="savings-grid" id="savings_grid">
+                <div class="savings-card">
+                    <div class="label">What You're Likely Paying</div>
+                    <div class="amount" id="est_current">—</div>
+                    <div class="sub">per month @ ~2.5% avg rate</div>
+                </div>
+                <div class="savings-card">
+                    <div class="label">Optimized Rate</div>
+                    <div class="amount" id="est_optimized">—</div>
+                    <div class="sub">per month with cash discount</div>
+                </div>
+                <div class="savings-card highlight">
+                    <div class="label">Estimated Annual Savings</div>
+                    <div class="amount" id="est_annual">Enter volume above</div>
+                    <div class="sub" id="est_monthly_sub"></div>
+                </div>
+            </div>
+            <p class="calc-disclaimer">* Estimates based on industry averages. Actual savings vary by business type and current processor.</p>
+        </div>
+
+        <div class="content">
+            <div class="section-label">Step 2 — Get Your Free Custom Analysis</div>
+
+            <div id="error_msg" class="error-msg"></div>
+
+            <form id="calc_form" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" required placeholder="Jane Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="business_name">Business Name <span class="required">*</span></label>
+                        <input type="text" id="business_name" name="business_name" required placeholder="Aloha Grill">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required placeholder="you@business.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required placeholder="808-555-1234">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="business_type">Business Type</label>
+                        <select id="business_type" name="business_type">
+                            <option value="">Select industry...</option>
+                            <option value="restaurant">Restaurant / Food Service</option>
+                            <option value="retail">Retail</option>
+                            <option value="salon">Salon / Spa</option>
+                            <option value="auto">Auto Repair / Service</option>
+                            <option value="medical">Medical / Healthcare</option>
+                            <option value="professional">Professional Services</option>
+                            <option value="ecommerce">E-Commerce</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="current_processor">Current Processor</label>
+                        <select id="current_processor" name="current_processor">
+                            <option value="">Select processor...</option>
+                            <option value="square">Square</option>
+                            <option value="stripe">Stripe</option>
+                            <option value="paypal">PayPal / Zettle</option>
+                            <option value="toast">Toast</option>
+                            <option value="clover">Clover</option>
+                            <option value="heartland">Heartland</option>
+                            <option value="first_data">First Data / Fiserv</option>
+                            <option value="chase">Chase Paymentech</option>
+                            <option value="worldpay">Worldpay</option>
+                            <option value="other">Other / Not Sure</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="monthly_volume">Monthly Processing Volume <span class="required">*</span></label>
+                    <select id="monthly_volume" name="monthly_volume" required>
+                        <option value="">Select range...</option>
+                        <option value="under_10k">Under $10,000</option>
+                        <option value="10k_30k">$10,000 – $30,000</option>
+                        <option value="30k_75k">$30,000 – $75,000</option>
+                        <option value="75k_plus">$75,000+</option>
+                    </select>
+                </div>
+
+                <div class="section-label" style="margin-top:8px;">Step 3 — What Do You Need?</div>
+
+                <div class="checkbox-group">
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="wants_terminal" value="yes">
+                        <div class="check-label">
+                            <strong>New Terminal or Equipment</strong>
+                            <span>POS system, card reader, or payment terminal</span>
+                        </div>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="wants_statement_review" value="yes">
+                        <div class="check-label">
+                            <strong>Free Statement Review</strong>
+                            <span>I'll upload my current processing statement for a line-by-line audit</span>
+                        </div>
+                    </label>
+                </div>
+
+                <input type="hidden" name="lead_source" value="calculator">
+                <button type="submit" class="submit-btn" id="submit_btn">
+                    Show Me My Savings Analysis →
+                </button>
+            </form>
+            <p class="privacy">🔒 Your info is private. No spam, ever.</p>
+        </div>
+
+        <div class="footer">
+            <p>TechSavvy Hawaii &nbsp;|&nbsp; <a href="mailto:kepa@techsavvyhawaii.com" style="color:#2a5298;">kepa@techsavvyhawaii.com</a> &nbsp;|&nbsp; <a href="tel:(888)353-5532" style="color:#2a5298;">(888)353-5532</a></p>
+        </div>
+    </div>
+
+    <script>
+        // ── Config ──────────────────────────────────────────────
+        const WEBHOOK_URL = 'https://n8n.realconnect.online/webhook/techsavvy-intake';
+        const THANK_YOU_URL = 'landing-pages/thank-you.html';
+        // ────────────────────────────────────────────────────────
+
+        const fmt = (n) => '$' + Math.round(n).toLocaleString();
+
+        // Live savings calculator
+        document.getElementById('calc_volume').addEventListener('input', function () {
+            const vol = parseFloat(this.value) || 0;
+            const current = vol * 0.025;
+            const optimized = vol * 0.005;
+            const monthly = current - optimized;
+            const annual = monthly * 12;
+
+            if (vol > 0) {
+                document.getElementById('est_current').textContent = fmt(current);
+                document.getElementById('est_optimized').textContent = fmt(optimized);
+                document.getElementById('est_annual').textContent = fmt(annual) + '/year';
+                document.getElementById('est_monthly_sub').textContent = fmt(monthly) + ' per month in savings';
+
+                // Pre-fill volume field in the form dropdown
+                const vol_select = document.getElementById('monthly_volume');
+                if (vol < 10000) vol_select.value = 'under_10k';
+                else if (vol < 30000) vol_select.value = '10k_30k';
+                else if (vol < 75000) vol_select.value = '30k_75k';
+                else vol_select.value = '75k_plus';
+            } else {
+                document.getElementById('est_current').textContent = '—';
+                document.getElementById('est_optimized').textContent = '—';
+                document.getElementById('est_annual').textContent = 'Enter volume above';
+                document.getElementById('est_monthly_sub').textContent = '';
+            }
+        });
+
+        // Form submission
+        document.getElementById('calc_form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const errorEl = document.getElementById('error_msg');
+            const btn = document.getElementById('submit_btn');
+            errorEl.style.display = 'none';
+
+            const formData = new FormData(this);
+            const payload = {};
+            formData.forEach((val, key) => { payload[key] = val; });
+
+            // Collect checkboxes correctly
+            payload.wants_terminal = this.querySelector('[name="wants_terminal"]').checked ? 'yes' : 'no';
+            payload.wants_statement_review = this.querySelector('[name="wants_statement_review"]').checked ? 'yes' : 'no';
+            payload.submitted_at = new Date().toISOString();
+            payload.page_url = window.location.href;
+
+            btn.disabled = true;
+            btn.textContent = 'Sending...';
+
+            try {
+                const res = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!res.ok) throw new Error('Server error: ' + res.status);
+
+                window.location.href = THANK_YOU_URL + '?source=calculator&name=' + encodeURIComponent(payload.name || '');
+            } catch (err) {
+                errorEl.textContent = 'Something went wrong. Please try again or call us directly.';
+                errorEl.style.display = 'block';
+                btn.disabled = false;
+                btn.textContent = 'Show Me My Savings Analysis →';
+            }
+        });
+    </script>
+</body>
+</html>
