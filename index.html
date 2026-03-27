@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSavvy Hawaii</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+        .logo {
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #f59e0b;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        h1 {
+            font-size: 36px;
+            font-weight: 800;
+            text-align: center;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+        .subtitle {
+            font-size: 17px;
+            color: #94a3b8;
+            text-align: center;
+            margin-bottom: 50px;
+            max-width: 480px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 24px;
+            text-decoration: none;
+            color: white;
+            transition: border-color 0.2s, transform 0.2s;
+            display: block;
+        }
+        .card:hover {
+            border-color: #f59e0b;
+            transform: translateY(-2px);
+        }
+        .card.primary {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-color: transparent;
+        }
+        .card.primary:hover { border-color: #f59e0b; }
+        .card-icon { font-size: 28px; margin-bottom: 10px; }
+        .card-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+        .card-desc { font-size: 13px; color: #94a3b8; line-height: 1.5; }
+        .card.primary .card-desc { color: rgba(255,255,255,0.7); }
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #475569;
+            margin-bottom: 14px;
+            align-self: flex-start;
+            width: 100%;
+            max-width: 600px;
+        }
+        .contact {
+            font-size: 13px;
+            color: #475569;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .contact a { color: #64748b; text-decoration: none; }
+        @media (max-width: 480px) {
+            .grid { grid-template-columns: 1fr; }
+            .card.primary { grid-column: 1; }
+            h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="logo">TechSavvy Hawaii</div>
+    <h1>Stop Overpaying on<br>Processing Fees</h1>
+    <p class="subtitle">Local Hawaii payment processing experts. We find the hidden fees and fix them.</p>
+
+    <div class="section-label">Primary Entry Points</div>
+    <div class="grid">
+        <a href="calculator.html" class="card primary">
+            <div class="card-icon">🧮</div>
+            <div class="card-title">Savings Calculator</div>
+            <div class="card-desc">Find out how much you're overpaying in 30 seconds. Get a free custom analysis.</div>
+        </a>
+        <a href="apply.html" class="card">
+            <div class="card-icon">📋</div>
+            <div class="card-title">Apply for Better Rates</div>
+            <div class="card-desc">Full application. Upload your statement for priority review.</div>
+        </a>
+        <a href="landing-pages/statement-check.html" class="card">
+            <div class="card-icon">🔍</div>
+            <div class="card-title">Statement Check Guide</div>
+            <div class="card-desc">Top 10 things to check on your merchant statement.</div>
+        </a>
+    </div>
+
+    <div class="section-label">Free Guides</div>
+    <div class="grid">
+        <a href="landing-pages/cash-discount.html" class="card">
+            <div class="card-icon">💵</div>
+            <div class="card-title">Cash Discount Programs</div>
+            <div class="card-desc">Eliminate processing fees entirely.</div>
+        </a>
+        <a href="landing-pages/rate-comparison.html" class="card">
+            <div class="card-icon">📊</div>
+            <div class="card-title">Rate Comparison Guide</div>
+            <div class="card-desc">Industry benchmarks — know if you're overpaying.</div>
+        </a>
+        <a href="landing-pages/security-checklist.html" class="card">
+            <div class="card-icon">🔒</div>
+            <div class="card-title">Security Checklist</div>
+            <div class="card-desc">Protect your business from fraud and breaches.</div>
+        </a>
+        <a href="landing-pages/statement-check.html" class="card">
+            <div class="card-icon">📄</div>
+            <div class="card-title">Statement Review Guide</div>
+            <div class="card-desc">Find hidden fees most business owners miss.</div>
+        </a>
+    </div>
+
+    <p class="contact">
+        <a href="mailto:kepa@techsavvyhawaii.com">kepa@techsavvyhawaii.com</a> &nbsp;·&nbsp;
+        <a href="tel:8883535532">(888) 353-5532</a>
+    </p>
+</body>
+</html>
