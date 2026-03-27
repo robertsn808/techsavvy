@@ -166,6 +166,32 @@
       }
     },
     {
+      "id": "node-backend",
+      "name": "Send to Admin Backend",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [940, 420],
+      "parameters": {
+        "method": "POST",
+        "url": "https://techsavvyhawaii.com/api/leads/public",
+        "sendBody": true,
+        "contentType": "json",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "name",     "value": "={{ $json.name }}" },
+            { "name": "business", "value": "={{ $json.business_name || '' }}" },
+            { "name": "phone",    "value": "={{ $json.phone || '' }}" },
+            { "name": "email",    "value": "={{ $json.email }}" },
+            { "name": "package",  "value": "terminal" },
+            { "name": "notes",    "value": "={{ 'Source: ' + ($json.lead_source || 'unknown') + ' | Volume: ' + ($json.monthly_volume || 'N/A') + ' | Processor: ' + ($json.processor_name || 'N/A') + ' | Score: ' + $json.lead_score + ' (' + $json.lead_tier + ')' + ($json.lead_magnet ? ' | Guide: ' + $json.lead_magnet : '') }}" }
+          ]
+        },
+        "options": {
+          "ignore400": true
+        }
+      }
+    },
+    {
       "id": "node-notify-self",
       "name": "Notify Me (High Value)",
       "type": "n8n-nodes-base.emailSend",
@@ -207,7 +233,8 @@
       "main": [
         [
           { "node": "Send Confirmation Email", "type": "main", "index": 0 },
-          { "node": "Is High Value?", "type": "main", "index": 0 }
+          { "node": "Is High Value?", "type": "main", "index": 0 },
+          { "node": "Send to Admin Backend", "type": "main", "index": 0 }
         ]
       ]
     },
