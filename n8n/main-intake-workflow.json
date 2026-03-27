@@ -83,7 +83,10 @@
             "Notes":                  "={{ $json.notes || '' }}",
             "Referral Source":        "={{ $json.referral_source || '' }}",
             "Page URL":               "={{ $json.page_url || '' }}",
-            "Submitted At":           "={{ $json.submitted_at || $json.submitted_date }}"
+            "Submitted At":           "={{ $json.submitted_date }}"
+          },
+          "options": {
+            "typecast": true
           }
         }
       },
